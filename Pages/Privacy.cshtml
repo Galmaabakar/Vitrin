@@ -1,8 +1,17 @@
-﻿@page
+@page
 @model PrivacyModel
 @{
-    ViewData["Title"] = "Privacy Policy";
+    ViewData["Title"] = "Gizlilik";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<section class="page-header">
+    <div class="container narrow">
+        <p class="eyebrow">Bilgilendirme</p>
+        <h1 class="page-title">Gizlilik Politikası</h1>
+        <div class="prose">
+            <p>Bu site reklam amaçlı çerez kullanmaz ve herhangi bir izleme aracı içermez.</p>
+            <p>İletişim formu aracılığıyla gönderilen bilgiler (ad, e-posta, mesaj) yalnızca size yanıt vermek için kullanılır. Bu bilgiler satılmaz ve üçüncü kişilerle paylaşılmaz.</p>
+            <p>Verilerinizle ilgili her türlü talep için <a href="mailto:@Portfolio.Email">@Portfolio.Email</a> adresine yazabilirsiniz.</p>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,30 @@
+@model Project
+
+<article class="project-card reveal" data-tags="@string.Join("|", Model.Tags)">
+    <div class="project-cover">
+        <span>@Model.Initials</span>
+        @if (Model.InProgress)
+        {
+            <small>Devam ediyor</small>
+        }
+    </div>
+    <div class="project-body">
+        <h3>@Model.Title</h3>
+        <p>@Model.Summary</p>
+        @if (Model.Tags.Length > 0)
+        {
+            <ul class="tag-list">
+                @foreach (var tag in Model.Tags)
+                {
+                    <li class="tag">@tag</li>
+                }
+            </ul>
+        }
+        @if (Model.Url != null)
+        {
+            <div class="project-links">
+                <a href="@Model.Url" target="_blank" rel="noopener">GitHub'da gör →</a>
+            </div>
+        }
+    </div>
+</article>

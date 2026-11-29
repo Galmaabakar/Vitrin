@@ -1,45 +1,59 @@
-﻿<!DOCTYPE html>
-<html lang="en">
+@{
+    var currentPage = ViewContext.RouteData.Values["page"]?.ToString();
+    string NavClass(string page) => currentPage == page ? "nav-link active" : "nav-link";
+}
+<!DOCTYPE html>
+<html lang="tr" data-bs-theme="dark">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - WebApplication1</title>
+    <meta name="description" content="@Portfolio.FullName — @Portfolio.Role. @Portfolio.Tagline" />
+    <title>@ViewData["Title"] · @Portfolio.FullName</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/WebApplication1.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+    <div class="backdrop" aria-hidden="true"></div>
+
+    <header class="site-header">
+        <nav class="navbar navbar-expand-md">
             <div class="container">
-                <a class="navbar-brand" asp-area="" asp-page="/Index">WebApplication1</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+                <a class="navbar-brand brand" asp-page="/Index">
+                    <span class="brand-mark">@string.Concat(Portfolio.FullName.Split(' ').Select(w => w[0]))</span>
+                    <span>@Portfolio.FullName</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                        aria-controls="mainNav" aria-expanded="false" aria-label="Menüyü aç">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Privacy">Privacy</a>
-                        </li>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav ms-auto align-items-md-center gap-md-1">
+                        <li class="nav-item"><a class="@NavClass("/Index")" asp-page="/Index">Ana Sayfa</a></li>
+                        <li class="nav-item"><a class="@NavClass("/Projects")" asp-page="/Projects">Projeler</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-page="/Index" asp-fragment="yetenekler">Yetenekler</a></li>
+                        <li class="nav-item ms-md-2"><a class="btn btn-accent btn-sm" asp-page="/Contact">İletişime Geç</a></li>
                     </ul>
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - WebApplication1 - <a asp-area="" asp-page="/Privacy">Privacy</a>
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container d-flex flex-column flex-md-row gap-3 justify-content-between align-items-center">
+            <p class="mb-0">&copy; @DateTime.Now.Year @Portfolio.FullName · ASP.NET Core ile geliştirildi</p>
+            <ul class="footer-links">
+                <li><a href="@Portfolio.GitHubUrl" target="_blank" rel="noopener">GitHub</a></li>
+                <li><a href="@Portfolio.LinkedInUrl" target="_blank" rel="noopener">LinkedIn</a></li>
+                <li><a asp-page="/Privacy">Gizlilik</a></li>
+            </ul>
         </div>
     </footer>
 

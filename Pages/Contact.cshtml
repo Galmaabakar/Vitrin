@@ -1,0 +1,86 @@
+@page
+@model ContactModel
+@{
+    ViewData["Title"] = "İletişim";
+}
+
+<section class="page-header">
+    <div class="container">
+        <p class="eyebrow">İletişim</p>
+        <h1 class="page-title">Birlikte Çalışalım</h1>
+        <p class="page-lead">Bir fikriniz, teklifiniz ya da sorunuz mu var? Formu doldurun, size dönüş yapayım.</p>
+    </div>
+</section>
+
+<section class="section pt-0">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-7">
+                @if (TempData["ContactSuccess"] is string sender)
+                {
+                    <div class="alert-success-custom" role="status">
+                        <strong>Teşekkürler @sender!</strong> Mesajınız başarıyla gönderildi. En kısa sürede yanıt vereceğim.
+                    </div>
+                }
+
+                <form method="post" class="contact-form" novalidate>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="Input.Name" class="form-label"></label>
+                            <input asp-for="Input.Name" class="form-control" placeholder="Adınız Soyadınız" autocomplete="name" />
+                            <span asp-validation-for="Input.Name" class="field-error"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Input.Email" class="form-label"></label>
+                            <input asp-for="Input.Email" class="form-control" placeholder="siz@ornek.com" autocomplete="email" />
+                            <span asp-validation-for="Input.Email" class="field-error"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Input.Subject" class="form-label"></label>
+                            <select asp-for="Input.Subject" asp-items="Model.Subjects" class="form-select">
+                                <option value="">Bir konu seçin…</option>
+                            </select>
+                            <span asp-validation-for="Input.Subject" class="field-error"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Input.Message" class="form-label"></label>
+                            <textarea asp-for="Input.Message" class="form-control" rows="6" placeholder="Projenizden bahsedin…"></textarea>
+                            <span asp-validation-for="Input.Message" class="field-error"></span>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-accent btn-lg w-100">Mesajı Gönder</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="col-lg-5">
+                <aside class="contact-aside">
+                    <h2>Diğer Kanallar</h2>
+                    <ul>
+                        <li>
+                            <span>E-posta</span>
+                            <a href="mailto:@Portfolio.Email">@Portfolio.Email</a>
+                        </li>
+                        <li>
+                            <span lang="en">GitHub</span>
+                            <a href="@Portfolio.GitHubUrl" target="_blank" rel="noopener">Profilimi gör</a>
+                        </li>
+                        <li>
+                            <span lang="en">LinkedIn</span>
+                            <a href="@Portfolio.LinkedInUrl" target="_blank" rel="noopener">Beni takip edin</a>
+                        </li>
+                        <li>
+                            <span>Konum</span>
+                            <strong>@Portfolio.Location</strong>
+                        </li>
+                    </ul>
+                </aside>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

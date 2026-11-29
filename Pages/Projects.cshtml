@@ -1,0 +1,36 @@
+@page
+@model ProjectsModel
+@{
+    ViewData["Title"] = "Projeler";
+}
+
+<section class="page-header">
+    <div class="container">
+        <p class="eyebrow">Portfolyo</p>
+        <h1 class="page-title">Projelerim</h1>
+        <p class="page-lead">Küçük alıştırmalardan kapsamlı uygulamalara kadar geliştirdiğim işlerden bir seçki.</p>
+
+        @if (Model.Projects.Count(p => p.Tags.Length > 0) > 1)
+        {
+        <div class="filters" role="group" aria-label="Teknolojiye göre filtrele">
+            <button type="button" class="chip active" data-filter="*">Tümü</button>
+            @foreach (var tag in Model.Tags)
+            {
+                <button type="button" class="chip" data-filter="@tag">@tag</button>
+            }
+        </div>
+        }
+    </div>
+</section>
+
+<section class="section pt-0">
+    <div class="container">
+        <div class="project-grid" id="projectGrid">
+            @foreach (var project in Model.Projects)
+            {
+                <partial name="_ProjectCard" model="project" />
+            }
+        </div>
+        <p class="empty-state" id="emptyState" hidden>Bu filtreye uygun proje bulunamadı.</p>
+    </div>
+</section>

@@ -1,10 +1,100 @@
-﻿@page
+@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Ana Sayfa";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="hero">
+    <div class="container">
+        @if (Portfolio.OpenToWork)
+        {
+            <span class="status-pill"><span class="dot"></span> Yeni projelere açığım</span>
+        }
+        <h1 class="hero-title">
+            Merhaba, ben <span class="gradient-text">@Portfolio.FullName</span>.
+        </h1>
+        <p class="hero-role">@Portfolio.Role · @Portfolio.Location</p>
+        <p class="hero-lead">@Portfolio.Tagline</p>
+        <div class="hero-actions">
+            <a class="btn btn-accent btn-lg" asp-page="/Projects">Projelerimi Gör</a>
+            <a class="btn btn-ghost btn-lg" asp-page="/Contact">İletişime Geç</a>
+        </div>
+
+        <dl class="stats">
+            @foreach (var stat in Portfolio.Stats)
+            {
+                <div>
+                    <dt>@stat.Label</dt>
+                    <dd>@stat.Value</dd>
+                </div>
+            }
+        </dl>
+    </div>
+</section>
+
+<section class="section" id="hakkimda">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-5">
+                <p class="eyebrow">Hakkımda</p>
+                <h2 class="section-title">Temiz kod, özenli arayüzler.</h2>
+            </div>
+            <div class="col-lg-7 about-text">
+                @foreach (var paragraph in Portfolio.About)
+                {
+                    <p>@paragraph</p>
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="projeler">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">Seçkiler</p>
+                <h2 class="section-title">Öne Çıkan Projeler</h2>
+            </div>
+            <a class="link-arrow" asp-page="/Projects">Tüm projeler →</a>
+        </div>
+        <div class="project-grid">
+            @foreach (var project in Portfolio.Projects.Take(3))
+            {
+                <partial name="_ProjectCard" model="project" />
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section" id="yetenekler">
+    <div class="container">
+        <p class="eyebrow">Yetenekler</p>
+        <h2 class="section-title mb-4">Kullandığım Teknolojiler</h2>
+        <div class="skill-grid">
+            @foreach (var group in Portfolio.SkillGroups)
+            {
+                <div class="skill-card reveal">
+                    <h3>@group.Name</h3>
+                    <p>@group.Description</p>
+                    <ul class="tag-list">
+                        @foreach (var skill in group.Skills)
+                        {
+                            <li class="tag tag-strong">@skill</li>
+                        }
+                    </ul>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="cta reveal">
+            <h2>Aklınızda bir proje mi var?</h2>
+            <p>Konuşmaktan memnuniyet duyarım. Bana yazın, en kısa sürede dönüş yapayım.</p>
+            <a class="btn btn-accent btn-lg" asp-page="/Contact">Sohbeti Başlat</a>
+        </div>
+    </div>
+</section>
